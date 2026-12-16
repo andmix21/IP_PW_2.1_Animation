@@ -208,7 +208,7 @@ code {
     animation: sun-glow 3s ease-in-out infinite alternate;
 }
 
-/* Трава внизу холста */
+/* Трава */
 .grass {
     position: absolute;
     left: 0;
