@@ -1,0 +1,251 @@
+body {
+    margin: 0;
+    background-color: rgb(252, 246, 211);
+    font-family: Arial, sans-serif;
+    color: rgb(58, 33, 0);
+    text-align: center;
+}
+
+h1 {
+    margin: 20px 0 10px;
+    font-size: 40px;
+}
+
+p {
+    margin: 0 0 20px;
+    font-size: 20px;
+}
+
+code {
+  background: #ffffff;
+  padding: 3px 6px;
+  border-radius: 4px;
+  color: rgb(68, 0, 255);
+}
+
+/* Холст */
+.canvas {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 600px;
+    background: linear-gradient(to bottom, rgb(248, 246, 137), rgb(111, 231, 252));
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+/* Ствол и ветки */
+.trunk, .branch {
+    border-radius: 25px;
+    background: linear-gradient(to right, rgb(138, 78, 0), rgb(70, 39, 0));
+}
+
+.trunk {
+    position: relative;
+    width: 10px;
+    height: 500px;
+    margin: 0 auto;
+}
+
+.branch {
+    position: absolute;
+    left: calc(50% - 2.5px);
+    width: 5px;
+    transform-origin: bottom center;
+}
+
+/* Четные ветки - вправо, нечетные - влево */
+.branch:nth-child(even) {
+    transform: rotate(60deg);
+}
+
+.branch:nth-child(odd) {
+    transform: rotate(-60deg);
+}
+
+/* Положение и длина веток: чем ближе к верхушке, тем короче */
+.branch:nth-child(1) {
+    top: 180px;
+    height: 180px;
+}
+
+.branch:nth-child(2) {
+    top: 160px;
+    height: 150px;
+}
+
+.branch:nth-child(3) {
+    top: 120px;
+    height: 150px;
+}
+
+.branch:nth-child(4) {
+    top: 110px;
+    height: 120px;
+}
+
+.branch:nth-child(5) {
+    top: 90px;
+    height: 120px;
+}
+
+.branch:nth-child(6) {
+    top: 70px;
+    height: 90px;
+}
+
+.branch:nth-child(7) {
+    top: 50px;
+    height: 90px;
+}
+
+.branch:nth-child(8) {
+    top: 30px;
+    height: 60px;
+}
+
+/* Листья */
+.leaf {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border-radius: 75% 0 75% 0;
+    background: linear-gradient(to right, rgb(147, 252, 61), rgb(81, 165, 13));
+}
+
+.leaf:nth-child(odd) {
+    left: 100%;
+    transform-origin: 0% 100%;
+    animation: grow-scale 4s both;
+}
+
+.leaf:nth-child(even) {
+    left: -150%;
+    transform-origin: 50% 100%;
+    animation: leaf-even-grow 4s both;
+}
+
+/* Ряды листьев распускаются по очереди - за счет animation-delay */
+.leaf:nth-child(1) {
+    top: 5px;
+    animation-delay: 3.5s;
+}
+
+.leaf:nth-child(2) {
+    top: 20px;
+    animation-delay: 3s;
+}
+
+.leaf:nth-child(3) {
+    top: 50px;
+    animation-delay: 2.5s;
+}
+
+/* Плоды */
+.fruit {
+    position: absolute;
+    top: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(255, 116, 116), rgb(172, 1, 1));
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
+    animation: grow-scale 1.5s both;
+}
+
+.branch:nth-child(odd) .fruit {
+    left: -320%;
+}
+
+.branch:nth-child(even) .fruit {
+    left: 100%;
+}
+
+/* На каждом ярусе плоды наливаются в свое время */
+.branch:nth-child(1) .fruit {
+    animation-delay: 6.5s;
+}
+
+.branch:nth-child(2) .fruit {
+    animation-delay: 6.7s;
+}
+
+.branch:nth-child(3) .fruit {
+    animation-delay: 6.9s;
+}
+
+.branch:nth-child(4) .fruit {
+    animation-delay: 7.1s;
+}
+
+.branch:nth-child(5) .fruit {
+    animation-delay: 7.3s;
+}
+
+.branch:nth-child(6) .fruit {
+    animation-delay: 7.5s;
+}
+
+.branch:nth-child(7) .fruit {
+    animation-delay: 7.7s;
+}
+
+.branch:nth-child(8) .fruit {
+    animation-delay: 7.9s;
+}
+
+/* Солнце с пульсирующим свечением */
+.sun {
+    position: absolute;
+    top: 40px;
+    left: 60px;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(255, 244, 142), rgb(255, 187, 0));
+    animation: sun-glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes sun-glow {
+    from {
+        box-shadow: 0 0 30px 15px rgba(255, 196, 0, 0.5);
+    }
+
+    to {
+        box-shadow: 0 0 60px 30px rgba(250, 199, 33, 0.8);
+    }
+}
+
+/* Трава внизу холста */
+.grass {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 70px;
+    background: linear-gradient(rgb(77, 202, 27), rgb(31, 124, 12));
+    border-radius: 0 0 25px 25px;
+}
+
+/* Анимации (keyframes) */
+@keyframes grow-scale {
+    0% {
+        transform: scale(0);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes leaf-even-grow {
+    0% {
+        transform: rotate(-90deg) scale(0);
+    }
+
+    100% {
+        transform: rotate(-90deg) scale(1);
+    }
+}
