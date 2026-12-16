@@ -208,16 +208,6 @@ code {
     animation: sun-glow 3s ease-in-out infinite alternate;
 }
 
-@keyframes sun-glow {
-    from {
-        box-shadow: 0 0 30px 15px rgba(255, 196, 0, 0.5);
-    }
-
-    to {
-        box-shadow: 0 0 60px 30px rgba(250, 199, 33, 0.8);
-    }
-}
-
 /* Трава внизу холста */
 .grass {
     position: absolute;
@@ -247,5 +237,15 @@ code {
 
     100% {
         transform: rotate(-90deg) scale(1);
+    }
+}
+
+@keyframes sun-glow {
+    from {
+        box-shadow: 0 0 30px 15px rgba(255, 196, 0, 0.5);
+    }
+
+    to {
+        box-shadow: 0 0 60px 30px rgba(250, 199, 33, 0.8);
     }
 }
