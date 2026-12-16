@@ -127,7 +127,7 @@ code {
     animation: leaf-even-grow 4s both;
 }
 
-/* Ряды листьев распускаются по очереди - за счет animation-delay */
+/* Ряды листьев распускаются по очереди за счет animation-delay */
 .leaf:nth-child(1) {
     top: 5px;
     animation-delay: 3.5s;
